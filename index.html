@@ -4,14 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>독서 대나무숲 - 함께 나누는 독서 질문 공간</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
-  
-  <!-- Firebase SDK (v9 호환 모드) -->
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
 
@@ -24,14 +19,12 @@
     .font-jua {
       font-family: 'Jua', sans-serif;
     }
-    /* 1권 초록 테마 배경 */
     .bamboo-bg-book1 {
       background-color: #e2efe8;
       background-image: radial-gradient(#2d6a4f 0.5px, transparent 0.5px), radial-gradient(#2d6a4f 0.5px, #e2efe8 0.5px);
       background-size: 20px 20px;
       background-position: 0 0, 10px 10px;
     }
-    /* 2권 보라 테마 배경 */
     .bamboo-bg-book2 {
       background-color: #ede9fe;
       background-image: radial-gradient(#6d28d9 0.5px, transparent 0.5px), radial-gradient(#6d28d9 0.5px, #ede9fe 0.5px);
@@ -58,7 +51,6 @@
 </head>
 <body id="app-body" class="bamboo-bg-book1 min-h-screen text-gray-800 flex flex-col text-base">
 
-  <!-- Header -->
   <header id="app-header" class="bg-emerald-800 text-white shadow-lg py-4 px-6 sticky top-0 z-50 transition-colors duration-300">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
       <div class="flex items-center gap-3">
@@ -73,20 +65,19 @@
           <span id="bar-user-label" class="text-emerald-300 font-bold">참가자:</span>
           <span class="text-white font-semibold" id="bar-user-badge">닉네임</span>
         </div>
-        <button type="button" id="btn-admin-toggle" onclick="toggleAdminMode()" class="text-xs sm:text-sm bg-amber-500 hover:bg-amber-600 px-3 py-1 rounded text-emerald-950 transition font-bold cursor-pointer shadow">
+        <button type="button" id="btn-admin-toggle" class="text-xs sm:text-sm bg-amber-500 hover:bg-amber-600 px-3 py-1 rounded text-emerald-950 transition font-bold cursor-pointer shadow">
           <i class="fa-solid fa-lock mr-1" id="admin-icon"></i><span id="admin-btn-text">관리자 모드</span>
         </button>
-        <button type="button" onclick="exitRoom()" class="text-xs sm:text-sm bg-gray-600 hover:bg-gray-700 px-3 py-1 rounded text-white transition font-bold cursor-pointer">
+        <button type="button" id="btn-exit-room" class="text-xs sm:text-sm bg-gray-600 hover:bg-gray-700 px-3 py-1 rounded text-white transition font-bold cursor-pointer">
           <i class="fa-solid fa-right-from-bracket mr-1"></i>닉네임 변경
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
   <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
 
-    <!-- AUTH VIEW (닉네임 입력) -->
+    <!-- AUTH VIEW -->
     <div id="auth-view" class="max-w-md mx-auto my-12 bg-white/95 backdrop-blur-sm rounded-3xl p-8 shadow-xl border-2 border-emerald-200">
       <div class="text-center mb-8">
         <span class="text-6xl inline-block mb-2">🎋</span>
@@ -117,14 +108,14 @@
           <span class="text-xs text-gray-500">책을 선택하면 테마 색상과 쪽수 파트가 바뀝니다</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" id="btn-book-1" onclick="selectBook('book1')" class="text-left p-3.5 sm:p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm transition cursor-pointer flex items-center gap-3">
+          <button type="button" id="btn-book-1" class="text-left p-3.5 sm:p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm transition cursor-pointer flex items-center gap-3">
             <span class="text-2xl sm:text-3xl shrink-0">📗</span>
             <div class="min-w-0">
               <div class="text-xs font-bold text-emerald-700 mb-0.5">1권 · 초록 대나무숲</div>
               <div class="font-jua text-base sm:text-lg leading-snug keep-all">햇빛초 대나무 숲에 새 글이 올라왔습니다</div>
             </div>
           </button>
-          <button type="button" id="btn-book-2" onclick="selectBook('book2')" class="text-left p-3.5 sm:p-4 rounded-xl border-2 border-gray-200 bg-gray-50 hover:bg-purple-50/70 text-gray-700 transition cursor-pointer flex items-center gap-3">
+          <button type="button" id="btn-book-2" class="text-left p-3.5 sm:p-4 rounded-xl border-2 border-gray-200 bg-gray-50 hover:bg-purple-50/70 text-gray-700 transition cursor-pointer flex items-center gap-3">
             <span class="text-2xl sm:text-3xl shrink-0">📘</span>
             <div class="min-w-0">
               <div class="text-xs font-bold text-purple-600 mb-0.5">2권 · 보라 대나무숲</div>
@@ -140,16 +131,11 @@
           <span>✍️</span> 읽은 단원(쪽수)과 질문 유형을 선택하고 독서 질문을 포스트잇으로 붙여보세요!
         </h3>
         <form id="question-form" class="space-y-4">
-          
-          <!-- Section Selector Dropdown (선택한 책에 따라 동적 변경) -->
           <div>
             <label id="section-select-label" class="block text-xs sm:text-sm font-bold text-emerald-800 mb-1">📖 질문할 책의 부분 선택:</label>
-            <select id="section-select" required class="w-full p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors duration-300">
-              <!-- JS로 동적 렌더링 -->
-            </select>
+            <select id="section-select" required class="w-full p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors duration-300"></select>
           </div>
 
-          <!-- Pastel Question Category Buttons -->
           <div>
             <label id="category-select-label" class="block text-xs sm:text-sm font-bold text-emerald-800 mb-1.5">🏷️ 질문 유형 (포스트잇 색상 선택):</label>
             <div class="flex flex-wrap gap-2">
@@ -171,12 +157,8 @@
 
       <!-- Filter Bar -->
       <div id="filter-bar-box" class="bg-white/90 p-4 rounded-2xl border border-emerald-200 space-y-3 transition-colors duration-300">
-        <!-- 1) 쪽수 필터 (선택한 책에 따라 동적 변경) -->
-        <div id="section-filter-container" class="flex items-center gap-2 overflow-x-auto pb-1">
-          <!-- JS로 동적 렌더링 -->
-        </div>
+        <div id="section-filter-container" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-        <!-- 2) 질문 유형 필터 -->
         <div id="category-filter-row" class="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-emerald-100">
           <div class="flex items-center gap-2 overflow-x-auto pb-1">
             <span id="cat-filter-label" class="text-xs sm:text-sm font-bold text-emerald-900 whitespace-nowrap">🏷️ 유형 필터:</span>
@@ -192,16 +174,13 @@
         </div>
       </div>
 
-      <!-- Question Cards Grid (Post-it Board) -->
-      <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Dynamic Post-it Cards -->
-      </div>
+      <!-- Question Cards Grid -->
+      <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
 
   </main>
 
   <script>
-    // 선생님의 파이어베이스 설정값
     var firebaseConfig = {
       apiKey: "AIzaSyDJvNknk2h_gzRiyXU4NtFMP3x9Gy3Ph-4",
       authDomain: "yowonssam.firebaseapp.com",
@@ -212,7 +191,6 @@
       measurementId: "G-W50B41EYLR"
     };
 
-    // Firebase 안전 초기화
     var db = null;
     try {
       if (!firebase.apps.length) {
@@ -234,10 +212,9 @@
     var unsubscribe = null;
 
     var booksConfig = {
-      'book1': {
+      book1: {
         id: 'book1',
         title: '햇빛초 대나무 숲에 새 글이 올라왔습니다',
-        shortTitle: '1권 (새 글이 올라왔습니다)',
         bodyBgClass: 'bamboo-bg-book1',
         headerBg: 'bg-emerald-800',
         headerSubText: 'text-emerald-200',
@@ -258,35 +235,35 @@
         commentBtn: 'bg-emerald-700 hover:bg-emerald-800',
         sectionsOrder: ['section1', 'section2', 'section3', 'section4', 'section5'],
         sections: {
-          'section1': {
+          section1: {
             optionLabel: '1) 깨진 삼각형, 새사람, 센터, 북소리, 대숲1 (7쪽~42쪽)',
             filterLabel: '1) 7~42쪽',
             badgeLabel: '1) 7쪽~42쪽',
             color: 'bg-emerald-200 text-emerald-950 border-emerald-400',
             hoverClass: 'hover:bg-emerald-100'
           },
-          'section2': {
+          section2: {
             optionLabel: '2) 사고, 밍밍한 망고, 목격자, 신발장, 대숲2 (43쪽~84쪽)',
             filterLabel: '2) 43~84쪽',
             badgeLabel: '2) 43쪽~84쪽',
             color: 'bg-amber-200 text-amber-950 border-amber-400',
             hoverClass: 'hover:bg-amber-100'
           },
-          'section3': {
+          section3: {
             optionLabel: '3) 그늘 속으로, 진흙탕 (85쪽~107쪽)',
             filterLabel: '3) 85~107쪽',
             badgeLabel: '3) 85쪽~107쪽',
             color: 'bg-blue-200 text-blue-950 border-blue-400',
             hoverClass: 'hover:bg-blue-100'
           },
-          'section4': {
+          section4: {
             optionLabel: '4) 흉터의 의미, 내가 만든 가시, 대숲3, 떨리는 손, 남겨 둔 것 (108쪽~147쪽)',
             filterLabel: '4) 108~147쪽',
             badgeLabel: '4) 108쪽~147쪽',
             color: 'bg-purple-200 text-purple-950 border-purple-400',
             hoverClass: 'hover:bg-purple-100'
           },
-          'section5': {
+          section5: {
             optionLabel: '5) 새잎, 햇빛 (148쪽~170쪽)',
             filterLabel: '5) 148~170쪽',
             badgeLabel: '5) 148쪽~170쪽',
@@ -295,10 +272,9 @@
           }
         }
       },
-      'book2': {
+      book2: {
         id: 'book2',
         title: '햇빛초 대나무 숲의 모든 글이 삭제되었습니다',
-        shortTitle: '2권 (모든 글이 삭제되었습니다)',
         bodyBgClass: 'bamboo-bg-book2',
         headerBg: 'bg-purple-800',
         headerSubText: 'text-purple-200',
@@ -319,28 +295,28 @@
         commentBtn: 'bg-purple-700 hover:bg-purple-800',
         sectionsOrder: ['b2_section1', 'b2_section2', 'b2_section3', 'b2_section4'],
         sections: {
-          'b2_section1': {
+          b2_section1: {
             optionLabel: '1) 앗라면, 응원봉, 짝퉁 (12쪽~40쪽)',
             filterLabel: '1) 12~40쪽',
             badgeLabel: '1) 12쪽~40쪽',
             color: 'bg-purple-200 text-purple-950 border-purple-400',
             hoverClass: 'hover:bg-purple-100'
           },
-          'b2_section2': {
+          b2_section2: {
             optionLabel: '2) 손 하트, 금, 덫, 양팔 저울 (41쪽~87쪽)',
             filterLabel: '2) 41~87쪽',
             badgeLabel: '2) 41쪽~87쪽',
             color: 'bg-fuchsia-200 text-fuchsia-950 border-fuchsia-400',
             hoverClass: 'hover:bg-fuchsia-100'
           },
-          'b2_section3': {
+          b2_section3: {
             optionLabel: '3) 비행 모드, 미움, 나는 아직도, 웃을 수 있다니, 엉뚱한 과녁 (88쪽~135쪽)',
             filterLabel: '3) 88~135쪽',
             badgeLabel: '3) 88쪽~135쪽',
             color: 'bg-indigo-200 text-indigo-950 border-indigo-400',
             hoverClass: 'hover:bg-indigo-100'
           },
-          'b2_section4': {
+          b2_section4: {
             optionLabel: '4) 농담하는 사이, 멀고 힘든 길, 헛웃음 (136쪽~169쪽)',
             filterLabel: '4) 136~169쪽',
             badgeLabel: '4) 136쪽~169쪽',
@@ -352,10 +328,10 @@
     };
 
     var categoryStyles = {
-      '인물': { tag: '🔴 인물의 마음', class: 'postit-red', topBar: 'bg-red-400', badgeBg: 'bg-red-200 text-red-950 border-red-300' },
-      '만약에': { tag: '🟢 만약에?', class: 'postit-green', topBar: 'bg-green-400', badgeBg: 'bg-green-200 text-green-950 border-green-300' },
-      '현실': { tag: '🔵 현실 세계 연결', class: 'postit-blue', topBar: 'bg-blue-400', badgeBg: 'bg-blue-200 text-blue-950 border-blue-300' },
-      '자유': { tag: '🟡 자유 질문', class: 'postit-yellow', topBar: 'bg-yellow-400', badgeBg: 'bg-yellow-200 text-yellow-950 border-yellow-300' }
+      인물: { tag: '🔴 인물의 마음', class: 'postit-red', topBar: 'bg-red-400', badgeBg: 'bg-red-200 text-red-950 border-red-300' },
+      만약에: { tag: '🟢 만약에?', class: 'postit-green', topBar: 'bg-green-400', badgeBg: 'bg-green-200 text-green-950 border-green-300' },
+      현실: { tag: '🔵 현실 세계 연결', class: 'postit-blue', topBar: 'bg-blue-400', badgeBg: 'bg-blue-200 text-blue-950 border-blue-300' },
+      자유: { tag: '🟡 자유 질문', class: 'postit-yellow', topBar: 'bg-yellow-400', badgeBg: 'bg-yellow-200 text-yellow-950 border-yellow-300' }
     };
 
     function resolveBookId(q) {
@@ -370,7 +346,6 @@
 
     function initApp() {
       applyBookThemeAndUI('book1');
-
       try {
         var savedUser = sessionStorage.getItem('bamboo_student_name');
         if (savedUser) {
@@ -379,7 +354,6 @@
           return;
         }
       } catch (e) {}
-      
       document.getElementById('auth-view').classList.remove('hidden');
       document.getElementById('board-view').classList.add('hidden');
       document.getElementById('room-info-bar').classList.add('hidden');
@@ -387,24 +361,30 @@
 
     document.addEventListener('DOMContentLoaded', function() {
       var studentForm = document.getElementById('student-form');
-      if (studentForm) {
-        studentForm.addEventListener('submit', handleStudentJoin);
-      }
-      
-      var questionForm = document.getElementById('question-form');
-      if (questionForm) {
-        questionForm.addEventListener('submit', handleAddQuestion);
-      }
+      if (studentForm) studentForm.addEventListener('submit', handleStudentJoin);
 
-      var catBtns = document.querySelectorAll('[data-cat-btn]');
-      catBtns.forEach(function(btn) {
+      var questionForm = document.getElementById('question-form');
+      if (questionForm) questionForm.addEventListener('submit', handleAddQuestion);
+
+      var btnBook1 = document.getElementById('btn-book-1');
+      if (btnBook1) btnBook1.addEventListener('click', function() { selectBook('book1'); });
+
+      var btnBook2 = document.getElementById('btn-book-2');
+      if (btnBook2) btnBook2.addEventListener('click', function() { selectBook('book2'); });
+
+      var btnAdmin = document.getElementById('btn-admin-toggle');
+      if (btnAdmin) btnAdmin.addEventListener('click', toggleAdminMode);
+
+      var btnExit = document.getElementById('btn-exit-room');
+      if (btnExit) btnExit.addEventListener('click', exitRoom);
+
+      document.querySelectorAll('[data-cat-btn]').forEach(function(btn) {
         btn.addEventListener('click', function() {
           selectCategory(btn.getAttribute('data-cat-btn'));
         });
       });
 
-      var catFilterBtns = document.querySelectorAll('[data-cat-filter]');
-      catFilterBtns.forEach(function(btn) {
+      document.querySelectorAll('[data-cat-filter]').forEach(function(btn) {
         btn.addEventListener('click', function() {
           filterByCategory(btn.getAttribute('data-cat-filter'));
         });
@@ -413,32 +393,26 @@
       initApp();
     });
 
-    window.selectBook = function(bookId) {
+    function selectBook(bookId) {
       if (!booksConfig[bookId]) return;
       currentBook = bookId;
       activeSecFilter = 'all';
       applyBookThemeAndUI(bookId);
       renderQuestions();
-    };
+    }
 
     function applyBookThemeAndUI(bookId) {
       var theme = booksConfig[bookId];
       if (!theme) return;
 
       var body = document.getElementById('app-body');
-      if (body) {
-        body.className = theme.bodyBgClass + ' min-h-screen text-gray-800 flex flex-col text-base';
-      }
+      if (body) body.className = theme.bodyBgClass + ' min-h-screen text-gray-800 flex flex-col text-base';
 
       var header = document.getElementById('app-header');
-      if (header) {
-        header.className = theme.headerBg + ' text-white shadow-lg py-4 px-6 sticky top-0 z-50 transition-colors duration-300';
-      }
+      if (header) header.className = theme.headerBg + ' text-white shadow-lg py-4 px-6 sticky top-0 z-50 transition-colors duration-300';
 
       var headerSub = document.getElementById('header-subtitle');
-      if (headerSub) {
-        headerSub.className = 'text-xs sm:text-sm ' + theme.headerSubText + ' transition-colors duration-300';
-      }
+      if (headerSub) headerSub.className = 'text-xs sm:text-sm ' + theme.headerSubText + ' transition-colors duration-300';
 
       var roomBar = document.getElementById('room-info-bar');
       if (roomBar) {
@@ -447,9 +421,7 @@
       }
 
       var userLabel = document.getElementById('bar-user-label');
-      if (userLabel) {
-        userLabel.className = theme.userLabel + ' font-bold';
-      }
+      if (userLabel) userLabel.className = theme.userLabel + ' font-bold';
 
       var btnBook1 = document.getElementById('btn-book-1');
       var btnBook2 = document.getElementById('btn-book-2');
@@ -494,14 +466,10 @@
       }
 
       var qText = document.getElementById('question-text');
-      if (qText) {
-        qText.className = 'flex-1 p-3 rounded-xl border ' + theme.textareaStyle + ' focus:outline-none focus:ring-2 text-sm sm:text-base resize-none';
-      }
+      if (qText) qText.className = 'flex-1 p-3 rounded-xl border ' + theme.textareaStyle + ' focus:outline-none focus:ring-2 text-sm sm:text-base resize-none';
 
       var submitBtn = document.getElementById('btn-submit-question');
-      if (submitBtn) {
-        submitBtn.className = theme.submitBtn + ' text-white font-jua px-6 py-3 sm:py-0 rounded-xl shadow-md transition flex items-center justify-center text-base sm:text-lg whitespace-nowrap cursor-pointer';
-      }
+      if (submitBtn) submitBtn.className = theme.submitBtn + ' text-white font-jua px-6 py-3 sm:py-0 rounded-xl shadow-md transition flex items-center justify-center text-base sm:text-lg whitespace-nowrap cursor-pointer';
 
       var filterBox = document.getElementById('filter-bar-box');
       if (filterBox) filterBox.className = 'bg-white/90 p-4 rounded-2xl border ' + theme.boxBorder + ' space-y-3 transition-colors duration-300';
@@ -527,34 +495,42 @@
       if (!container) return;
 
       var theme = booksConfig[currentBook];
-      var html = '<span class="text-xs sm:text-sm font-bold ' + theme.headingText + ' whitespace-nowrap">📖 쪽수 필터:</span>';
+      container.innerHTML = '';
 
-      var allBtnClass = (activeSecFilter === 'all')
-        ? theme.activeFilterBtn
-        : 'bg-gray-100 text-gray-700 ' + theme.inactiveFilterHover;
-      html += '<button type="button" onclick="filterBySection(\'all\')" class="sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + allBtnClass + ' whitespace-nowrap cursor-pointer">전체보기</button>';
+      var label = document.createElement('span');
+      label.className = 'text-xs sm:text-sm font-bold ' + theme.headingText + ' whitespace-nowrap';
+      label.textContent = '📖 쪽수 필터:';
+      container.appendChild(label);
+
+      var allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' +
+        (activeSecFilter === 'all' ? theme.activeFilterBtn : 'bg-gray-100 text-gray-700 ' + theme.inactiveFilterHover) +
+        ' whitespace-nowrap cursor-pointer';
+      allBtn.textContent = '전체보기';
+      allBtn.addEventListener('click', function() { filterBySection('all'); });
+      container.appendChild(allBtn);
 
       theme.sectionsOrder.forEach(function(secKey) {
         var secObj = theme.sections[secKey];
-        var btnClass = (activeSecFilter === secKey)
-          ? theme.activeFilterBtn
-          : 'bg-gray-100 text-gray-700 ' + secObj.hoverClass;
-        html += '<button type="button" onclick="filterBySection(\'' + secKey + '\')" class="sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + btnClass + ' whitespace-nowrap cursor-pointer">' + secObj.filterLabel + '</button>';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' +
+          (activeSecFilter === secKey ? theme.activeFilterBtn : 'bg-gray-100 text-gray-700 ' + secObj.hoverClass) +
+          ' whitespace-nowrap cursor-pointer';
+        btn.textContent = secObj.filterLabel;
+        btn.addEventListener('click', function() { filterBySection(secKey); });
+        container.appendChild(btn);
       });
-
-      container.innerHTML = html;
     }
 
     function updateCategoryFilterButtonStyles() {
       var theme = booksConfig[currentBook];
-      var btns = document.querySelectorAll('[data-cat-filter]');
-      btns.forEach(function(btn) {
+      document.querySelectorAll('[data-cat-filter]').forEach(function(btn) {
         var btnCat = btn.getAttribute('data-cat-filter');
-        if (btnCat === activeCatFilter) {
-          btn.className = 'cat-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + theme.activeFilterBtn + ' whitespace-nowrap cursor-pointer';
-        } else {
-          btn.className = 'cat-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold bg-gray-100 text-gray-700 ' + theme.inactiveFilterHover + ' whitespace-nowrap cursor-pointer';
-        }
+        btn.className = 'cat-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' +
+          (btnCat === activeCatFilter ? theme.activeFilterBtn : 'bg-gray-100 text-gray-700 ' + theme.inactiveFilterHover) +
+          ' whitespace-nowrap cursor-pointer';
       });
     }
 
@@ -568,8 +544,7 @@
       currentUser.name = name;
       try {
         sessionStorage.setItem('bamboo_student_name', name);
-      } catch (e) {}
-      
+      } catch (err) {}
       loadBoardView();
     }
 
@@ -615,13 +590,13 @@
       location.reload();
     }
 
-    window.toggleLike = function(docId) {
+    function toggleLike(docId) {
       var q = questions.find(function(item) { return item.docId === docId; });
-      if(q && db) {
-        if(!q.likedUsers) q.likedUsers = [];
+      if (q && db) {
+        if (!q.likedUsers) q.likedUsers = [];
         var currentLikes = typeof q.likes === 'number' ? q.likes : 0;
         var idx = q.likedUsers.indexOf(currentUser.name);
-        if(idx > -1) {
+        if (idx > -1) {
           q.likedUsers.splice(idx, 1);
           currentLikes = Math.max(0, currentLikes - 1);
         } else {
@@ -634,9 +609,9 @@
           likedUsers: q.likedUsers
         });
       }
-    };
+    }
 
-    window.toggleAdminMode = function() {
+    function toggleAdminMode() {
       if (!isAdminMode) {
         var pw = prompt('선생님 관리자 비밀번호를 입력하세요:');
         if (pw === adminPassword) {
@@ -657,71 +632,60 @@
         alert('관리자 모드가 해제되었습니다.');
         renderQuestions();
       }
-    };
+    }
 
-    window.editQuestion = function(docId) {
+    function editQuestion(docId) {
       if (!isAdminMode || !db) return;
       var q = questions.find(function(item) { return item.docId === docId; });
       if (!q) return;
-
       var newText = prompt('질문 내용을 수정해 주세요 (맞춤법/표현 지도):', q.text);
       if (newText !== null && newText.trim() !== '') {
-        db.collection('questions').doc(docId).update({
-          text: newText.trim()
-        });
+        db.collection('questions').doc(docId).update({ text: newText.trim() });
       }
-    };
+    }
 
-    window.deleteQuestion = function(docId) {
+    function deleteQuestion(docId) {
       if (!isAdminMode || !db) return;
       if (confirm('이 포스트잇 질문을 삭제하시겠습니까?')) {
         db.collection('questions').doc(docId).delete();
       }
-    };
+    }
 
-    window.addComment = function(docId, event) {
-      event.preventDefault();
-      var input = document.getElementById('comment-input-' + docId);
-      if (!input) return;
-      var text = input.value.trim();
-      if(!text || !db) return;
-
+    function addComment(docId, text) {
+      if (!text || !db) return;
       var q = questions.find(function(item) { return item.docId === docId; });
-      if(q) {
-        if(!q.comments) q.comments = [];
+      if (q) {
+        if (!q.comments) q.comments = [];
         q.comments.push({ id: Date.now() + Math.random(), author: currentUser.name, text: text });
-        db.collection('questions').doc(docId).update({
-          comments: q.comments
-        });
+        db.collection('questions').doc(docId).update({ comments: q.comments });
       }
-    };
+    }
 
-    window.deleteComment = function(docId, cId) {
+    function deleteComment(docId, cId) {
       var q = questions.find(function(item) { return item.docId === docId; });
-      if(q && db) {
+      if (q && db) {
         var targetC = q.comments.find(function(c) { return c.id === cId; });
         if (!targetC) return;
-
         if (targetC.author === currentUser.name || isAdminMode) {
           if (confirm('이 댓글을 삭제하시겠습니까?')) {
             q.comments = q.comments.filter(function(c) { return c.id !== cId; });
-            db.collection('questions').doc(docId).update({
-              comments: q.comments
-            });
+            db.collection('questions').doc(docId).update({ comments: q.comments });
           }
         } else {
           alert('본인이 작성한 댓글만 삭제할 수 있습니다.');
         }
       }
-    };
+    }
 
     function selectCategory(cat) {
       currentCategory = cat;
-      var btns = document.querySelectorAll('[data-cat-btn]');
-      btns.forEach(function(btn) {
+      document.querySelectorAll('[data-cat-btn]').forEach(function(btn) {
         var bCat = btn.getAttribute('data-cat-btn');
-        if(bCat === cat) {
-          var catClass = cat === '인물' ? 'bg-red-100 text-red-900 border-red-400' : cat === '만약에' ? 'bg-green-100 text-green-900 border-green-400' : cat === '현실' ? 'bg-blue-100 text-blue-900 border-blue-400' : 'bg-yellow-100 text-yellow-900 border-yellow-400';
+        if (bCat === cat) {
+          var catClass = cat === '인물' ? 'bg-red-100 text-red-900 border-red-400' :
+                           cat === '만약에' ? 'bg-green-100 text-green-900 border-green-400' :
+                           cat === '현실' ? 'bg-blue-100 text-blue-900 border-blue-400' :
+                           'bg-yellow-100 text-yellow-900 border-yellow-400';
           btn.className = 'cat-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold ' + catClass + ' border-2 shadow-xs cursor-pointer';
         } else {
           btn.className = 'cat-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gray-50 text-gray-700 border-2 border-transparent hover:bg-gray-100 cursor-pointer';
@@ -729,11 +693,11 @@
       });
     }
 
-    window.filterBySection = function(sec) {
+    function filterBySection(sec) {
       activeSecFilter = sec;
       renderSectionFilterButtons();
       renderQuestions();
-    };
+    }
 
     function filterByCategory(cat) {
       activeCatFilter = cat;
@@ -777,7 +741,6 @@
       if (!grid) return;
 
       var theme = booksConfig[currentBook];
-      
       var filtered = questions.filter(function(q) {
         var qBookId = resolveBookId(q);
         var bookMatch = (qBookId === currentBook);
@@ -786,7 +749,7 @@
         var catMatch = (activeCatFilter === 'all' || q.category === activeCatFilter);
         return bookMatch && secMatch && catMatch;
       });
-      
+
       if (countSpan) countSpan.innerText = filtered.length;
       grid.innerHTML = '';
 
@@ -801,68 +764,159 @@
 
       filtered.forEach(function(q, idx) {
         var qBookId = resolveBookId(q);
-        var bookData = booksConfig[qBookId] || booksConfig['book1'];
+        var bookData = booksConfig[qBookId] || booksConfig.book1;
         var defaultSecKey = bookData.sectionsOrder[0];
         var secInfo = bookData.sections[q.sectionKey] || bookData.sections[defaultSecKey];
-        var catInfo = categoryStyles[q.category] || categoryStyles['자유'];
+        var catInfo = categoryStyles[q.category] || categoryStyles.자유;
         var isLiked = q.likedUsers && q.likedUsers.includes(currentUser.name);
         var likeCount = typeof q.likes === 'number' ? q.likes : 0;
-
         var rotDeg = (idx % 3 === 0 ? -1.2 : idx % 3 === 1 ? 1.2 : -0.5);
 
         var card = document.createElement('div');
         card.style.transform = 'rotate(' + rotDeg + 'deg)';
         card.className = 'postit-card ' + catInfo.class + ' border-2 rounded-2xl overflow-hidden flex flex-col justify-between relative';
-        
-        var commentsHtml = (q.comments || []).map(function(c) {
-          var canDeleteComment = (c.author === currentUser.name || isAdminMode);
-          return '<div class="text-xs sm:text-sm bg-white/90 p-2 rounded-lg border border-gray-200/80 flex justify-between items-center shadow-2xs">' +
-            '<div class="keep-all"><span class="font-bold ' + theme.commentAuthorText + '">' + c.author + ':</span> <span class="text-gray-800">' + c.text + '</span></div>' +
-            (canDeleteComment ? '<button type="button" onclick="deleteComment(\'' + q.docId + '\', ' + c.id + ')" class="text-red-500 hover:text-red-700 text-xs ml-1 font-bold cursor-pointer">×</button>' : '') +
-          '</div>';
-        }).join('');
+
+        var topBar = document.createElement('div');
+        topBar.className = catInfo.topBar + ' h-2.5 w-full opacity-80';
+        card.appendChild(topBar);
+
+        var bodyDiv = document.createElement('div');
+        bodyDiv.className = 'p-5 pt-3';
+
+        var headerRow = document.createElement('div');
+        headerRow.className = 'flex flex-wrap justify-between items-center gap-1 mb-2';
+
+        var badgesWrap = document.createElement('div');
+        badgesWrap.className = 'flex flex-wrap gap-1 items-center';
+
+        var secBadge = document.createElement('span');
+        secBadge.className = 'text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full ' + secInfo.color + ' border truncate';
+        secBadge.textContent = secInfo.badgeLabel;
+        badgesWrap.appendChild(secBadge);
+
+        var catBadge = document.createElement('span');
+        catBadge.className = 'text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full ' + catInfo.badgeBg + ' border truncate';
+        catBadge.textContent = catInfo.tag;
+        badgesWrap.appendChild(catBadge);
+
+        headerRow.appendChild(badgesWrap);
+
+        if (isAdminMode) {
+          var adminBtns = document.createElement('div');
+          adminBtns.className = 'flex items-center gap-1';
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'text-sm text-blue-700 hover:text-blue-900 font-bold px-1 cursor-pointer';
+          editBtn.title = '질문 수정';
+          editBtn.textContent = '✏️';
+          editBtn.addEventListener('click', function() { editQuestion(q.docId); });
+          adminBtns.appendChild(editBtn);
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-sm text-red-600 hover:text-red-800 font-bold px-1 cursor-pointer';
+          delBtn.title = '질문 삭제';
+          delBtn.textContent = '🗑️';
+          delBtn.addEventListener('click', function() { deleteQuestion(q.docId); });
+          adminBtns.appendChild(delBtn);
+
+          headerRow.appendChild(adminBtns);
+        }
+
+        bodyDiv.appendChild(headerRow);
+
+        var pText = document.createElement('p');
+        pText.className = 'text-gray-900 text-base sm:text-lg font-medium leading-relaxed my-3 whitespace-pre-wrap keep-all';
+        pText.textContent = '"' + q.text + '"';
+        bodyDiv.appendChild(pText);
+
+        card.appendChild(bodyDiv);
+
+        var footerDiv = document.createElement('div');
+        footerDiv.className = 'p-5 pt-0';
+
+        var metaRow = document.createElement('div');
+        metaRow.className = 'flex justify-between items-center text-xs sm:text-sm text-gray-600 pt-2 border-t border-black/10 mb-3';
+
+        var authorSpan = document.createElement('span');
+        authorSpan.className = 'font-bold text-gray-900';
+        authorSpan.textContent = '✍️ ' + q.author;
+        metaRow.appendChild(authorSpan);
+
+        var likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = 'flex items-center gap-1 font-bold ' + (isLiked ? 'text-red-600' : 'text-gray-500 hover:text-red-500') + ' transition cursor-pointer';
+        likeBtn.innerHTML = '<i class="' + (isLiked ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i><span>공감 ' + likeCount + '</span>';
+        likeBtn.addEventListener('click', function() { toggleLike(q.docId); });
+        metaRow.appendChild(likeBtn);
+
+        footerDiv.appendChild(metaRow);
+
+        var commentBox = document.createElement('div');
+        commentBox.className = 'space-y-2 bg-white/70 rounded-xl p-2.5 border border-black/5';
+
+        var commentList = document.createElement('div');
+        commentList.className = 'space-y-1.5 max-h-36 overflow-y-auto pr-1';
 
         if (!q.comments || q.comments.length === 0) {
-          commentsHtml = '<p class="text-xs sm:text-sm text-gray-400 text-center py-1">첫 댓글을 남겨보세요!</p>';
+          var emptyP = document.createElement('p');
+          emptyP.className = 'text-xs sm:text-sm text-gray-400 text-center py-1';
+          emptyP.textContent = '첫 댓글을 남겨보세요!';
+          commentList.appendChild(emptyP);
+        } else {
+          q.comments.forEach(function(c) {
+            var itemDiv = document.createElement('div');
+            itemDiv.className = 'text-xs sm:text-sm bg-white/90 p-2 rounded-lg border border-gray-200/80 flex justify-between items-center shadow-2xs';
+
+            var textWrap = document.createElement('div');
+            textWrap.className = 'keep-all';
+            textWrap.innerHTML = '<span class="font-bold ' + theme.commentAuthorText + '"></span> <span class="text-gray-800"></span>';
+            textWrap.children[0].textContent = c.author + ':';
+            textWrap.children[1].textContent = c.text;
+            itemDiv.appendChild(textWrap);
+
+            if (c.author === currentUser.name || isAdminMode) {
+              var delCBtn = document.createElement('button');
+              delCBtn.type = 'button';
+              delCBtn.className = 'text-red-500 hover:text-red-700 text-xs ml-1 font-bold cursor-pointer';
+              delCBtn.textContent = '×';
+              delCBtn.addEventListener('click', function() { deleteComment(q.docId, c.id); });
+              itemDiv.appendChild(delCBtn);
+            }
+
+            commentList.appendChild(itemDiv);
+          });
         }
 
-        var adminActionBtns = '';
-        if (isAdminMode) {
-          adminActionBtns = '<div class="flex items-center gap-1">' +
-            '<button type="button" onclick="editQuestion(\'' + q.docId + '\')" class="text-sm text-blue-700 hover:text-blue-900 font-bold px-1 cursor-pointer" title="질문 수정">✏️</button>' +
-            '<button type="button" onclick="deleteQuestion(\'' + q.docId + '\')" class="text-sm text-red-600 hover:text-red-800 font-bold px-1 cursor-pointer" title="질문 삭제">🗑️</button>' +
-          '</div>';
-        }
+        commentBox.appendChild(commentList);
 
-        card.innerHTML = 
-          '<div class="' + catInfo.topBar + ' h-2.5 w-full opacity-80"></div>' +
-          '<div class="p-5 pt-3">' +
-            '<div class="flex flex-wrap justify-between items-center gap-1 mb-2">' +
-              '<div class="flex flex-wrap gap-1 items-center">' +
-                '<span class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full ' + secInfo.color + ' border truncate">' + secInfo.badgeLabel + '</span>' +
-                '<span class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full ' + catInfo.badgeBg + ' border truncate">' + catInfo.tag + '</span>' +
-              '</div>' +
-              adminActionBtns +
-            '</div>' +
-            '<p class="text-gray-900 text-base sm:text-lg font-medium leading-relaxed my-3 whitespace-pre-wrap keep-all">"' + q.text + '"</p>' +
-          '</div>' +
-          '<div class="p-5 pt-0">' +
-            '<div class="flex justify-between items-center text-xs sm:text-sm text-gray-600 pt-2 border-t border-black/10 mb-3">' +
-              '<span class="font-bold text-gray-900">✍️ ' + q.author + '</span>' +
-              '<button type="button" onclick="toggleLike(\'' + q.docId + '\')" class="flex items-center gap-1 font-bold ' + (isLiked ? 'text-red-600' : 'text-gray-500 hover:text-red-500') + ' transition cursor-pointer">' +
-                '<i class="' + (isLiked ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i>' +
-                '<span>공감 ' + likeCount + '</span>' +
-              '</button>' +
-            '</div>' +
-            '<div class="space-y-2 bg-white/70 rounded-xl p-2.5 border border-black/5">' +
-              '<div class="space-y-1.5 max-h-36 overflow-y-auto pr-1">' + commentsHtml + '</div>' +
-              '<form onsubmit="addComment(\'' + q.docId + '\', event)" class="flex gap-1 mt-2">' +
-                '<input type="text" id="comment-input-' + q.docId + '" placeholder="댓글 작성..." class="flex-1 px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-1 ' + theme.commentInputFocus + ' bg-white">' +
-                '<button type="submit" class="' + theme.commentBtn + ' text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg font-bold whitespace-nowrap shadow-xs cursor-pointer">등록</button>' +
-              '</form>' +
-            '</div>' +
-          '</div>';
+        var cForm = document.createElement('form');
+        cForm.className = 'flex gap-1 mt-2';
 
+        var cInput = document.createElement('input');
+        cInput.type = 'text';
+        cInput.placeholder = '댓글 작성...';
+        cInput.className = 'flex-1 px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-1 ' + theme.commentInputFocus + ' bg-white';
+        cForm.appendChild(cInput);
+
+        var cSubmit = document.createElement('button');
+        cSubmit.type = 'submit';
+        cSubmit.className = theme.commentBtn + ' text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg font-bold whitespace-nowrap shadow-xs cursor-pointer';
+        cSubmit.textContent = '등록';
+        cForm.appendChild(cSubmit);
+
+        cForm.addEventListener('submit', function(ev) {
+          ev.preventDefault();
+          var val = cInput.value.trim();
+          if (!val) return;
+          addComment(q.docId, val);
+          cInput.value = '';
+        });
+
+        commentBox.appendChild(cForm);
+        footerDiv.appendChild(commentBox);
+        card.appendChild(footerDiv);
         grid.appendChild(card);
       });
     }
