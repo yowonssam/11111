@@ -226,14 +226,13 @@
     var currentUser = { name: '' };
     var isAdminMode = false;
     var adminPassword = '2026';
-    var currentBook = 'book1'; // 'book1' (1권) 또는 'book2' (2권)
+    var currentBook = 'book1';
     var activeSecFilter = 'all';
     var activeCatFilter = 'all';
     var currentCategory = '인물';
     var questions = [];
     var unsubscribe = null;
 
-    // 책별 데이터 및 테마 정의
     var booksConfig = {
       'book1': {
         id: 'book1',
@@ -359,7 +358,6 @@
       '자유': { tag: '🟡 자유 질문', class: 'postit-yellow', topBar: 'bg-yellow-400', badgeBg: 'bg-yellow-200 text-yellow-950 border-yellow-300' }
     };
 
-    // 기존 데이터(bookId가 없는 데이터)도 안전하게 책 ID 판별 (기본값: 'book1')
     function resolveBookId(q) {
       if (q && q.bookId && booksConfig[q.bookId]) {
         return q.bookId;
@@ -427,7 +425,6 @@
       var theme = booksConfig[bookId];
       if (!theme) return;
 
-      // 1. 배경 및 헤더 색상 전환
       var body = document.getElementById('app-body');
       if (body) {
         body.className = theme.bodyBgClass + ' min-h-screen text-gray-800 flex flex-col text-base';
@@ -454,7 +451,6 @@
         userLabel.className = theme.userLabel + ' font-bold';
       }
 
-      // 2. 책 선택 버튼 활성화 상태 전환
       var btnBook1 = document.getElementById('btn-book-1');
       var btnBook2 = document.getElementById('btn-book-2');
       if (btnBook1 && btnBook2) {
@@ -467,7 +463,6 @@
         }
       }
 
-      // 3. 카드 박스 테두리 및 텍스트 색상 전환
       var selectorBox = document.getElementById('book-selector-box');
       if (selectorBox) selectorBox.className = 'bg-white/95 rounded-2xl p-4 sm:p-5 shadow-md border ' + theme.boxBorder + ' transition-colors duration-300';
 
@@ -508,7 +503,6 @@
         submitBtn.className = theme.submitBtn + ' text-white font-jua px-6 py-3 sm:py-0 rounded-xl shadow-md transition flex items-center justify-center text-base sm:text-lg whitespace-nowrap cursor-pointer';
       }
 
-      // 4. 필터 영역 전환
       var filterBox = document.getElementById('filter-bar-box');
       if (filterBox) filterBox.className = 'bg-white/90 p-4 rounded-2xl border ' + theme.boxBorder + ' space-y-3 transition-colors duration-300';
 
@@ -538,14 +532,14 @@
       var allBtnClass = (activeSecFilter === 'all')
         ? theme.activeFilterBtn
         : 'bg-gray-100 text-gray-700 ' + theme.inactiveFilterHover;
-      html += '<button type="button" onclick="filterBySection('all')" class="sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + allBtnClass + ' whitespace-nowrap cursor-pointer">전체보기</button>';
+      html += '<button type="button" onclick="filterBySection(\'all\')" class="sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + allBtnClass + ' whitespace-nowrap cursor-pointer">전체보기</button>';
 
       theme.sectionsOrder.forEach(function(secKey) {
         var secObj = theme.sections[secKey];
         var btnClass = (activeSecFilter === secKey)
           ? theme.activeFilterBtn
           : 'bg-gray-100 text-gray-700 ' + secObj.hoverClass;
-        html += '<button type="button" onclick="filterBySection('' + secKey + '')" class="sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + btnClass + ' whitespace-nowrap cursor-pointer">' + secObj.filterLabel + '</button>';
+        html += '<button type="button" onclick="filterBySection(\'' + secKey + '\')" class="sec-filter-btn text-xs sm:text-sm px-3 py-1 rounded-lg font-bold ' + btnClass + ' whitespace-nowrap cursor-pointer">' + secObj.filterLabel + '</button>';
       });
 
       container.innerHTML = html;
@@ -603,7 +597,6 @@
         snapshot.forEach(function(doc) {
           var data = doc.data();
           data.docId = doc.id;
-          // 기존 데이터 누락 방지를 위한 기본값 정규화
           data.bookId = resolveBookId(data);
           questions.push(data);
         });
@@ -825,7 +818,7 @@
           var canDeleteComment = (c.author === currentUser.name || isAdminMode);
           return '<div class="text-xs sm:text-sm bg-white/90 p-2 rounded-lg border border-gray-200/80 flex justify-between items-center shadow-2xs">' +
             '<div class="keep-all"><span class="font-bold ' + theme.commentAuthorText + '">' + c.author + ':</span> <span class="text-gray-800">' + c.text + '</span></div>' +
-            (canDeleteComment ? '<button type="button" onclick="deleteComment('' + q.docId + '', ' + c.id + ')" class="text-red-500 hover:text-red-700 text-xs ml-1 font-bold cursor-pointer">×</button>' : '') +
+            (canDeleteComment ? '<button type="button" onclick="deleteComment(\'' + q.docId + '\', ' + c.id + ')" class="text-red-500 hover:text-red-700 text-xs ml-1 font-bold cursor-pointer">×</button>' : '') +
           '</div>';
         }).join('');
 
@@ -836,8 +829,8 @@
         var adminActionBtns = '';
         if (isAdminMode) {
           adminActionBtns = '<div class="flex items-center gap-1">' +
-            '<button type="button" onclick="editQuestion('' + q.docId + '')" class="text-sm text-blue-700 hover:text-blue-900 font-bold px-1 cursor-pointer" title="질문 수정">✏️</button>' +
-            '<button type="button" onclick="deleteQuestion('' + q.docId + '')" class="text-sm text-red-600 hover:text-red-800 font-bold px-1 cursor-pointer" title="질문 삭제">🗑️</button>' +
+            '<button type="button" onclick="editQuestion(\'' + q.docId + '\')" class="text-sm text-blue-700 hover:text-blue-900 font-bold px-1 cursor-pointer" title="질문 수정">✏️</button>' +
+            '<button type="button" onclick="deleteQuestion(\'' + q.docId + '\')" class="text-sm text-red-600 hover:text-red-800 font-bold px-1 cursor-pointer" title="질문 삭제">🗑️</button>' +
           '</div>';
         }
 
@@ -856,14 +849,14 @@
           '<div class="p-5 pt-0">' +
             '<div class="flex justify-between items-center text-xs sm:text-sm text-gray-600 pt-2 border-t border-black/10 mb-3">' +
               '<span class="font-bold text-gray-900">✍️ ' + q.author + '</span>' +
-              '<button type="button" onclick="toggleLike('' + q.docId + '')" class="flex items-center gap-1 font-bold ' + (isLiked ? 'text-red-600' : 'text-gray-500 hover:text-red-500') + ' transition cursor-pointer">' +
+              '<button type="button" onclick="toggleLike(\'' + q.docId + '\')" class="flex items-center gap-1 font-bold ' + (isLiked ? 'text-red-600' : 'text-gray-500 hover:text-red-500') + ' transition cursor-pointer">' +
                 '<i class="' + (isLiked ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i>' +
                 '<span>공감 ' + likeCount + '</span>' +
               '</button>' +
             '</div>' +
             '<div class="space-y-2 bg-white/70 rounded-xl p-2.5 border border-black/5">' +
               '<div class="space-y-1.5 max-h-36 overflow-y-auto pr-1">' + commentsHtml + '</div>' +
-              '<form onsubmit="addComment('' + q.docId + '', event)" class="flex gap-1 mt-2">' +
+              '<form onsubmit="addComment(\'' + q.docId + '\', event)" class="flex gap-1 mt-2">' +
                 '<input type="text" id="comment-input-' + q.docId + '" placeholder="댓글 작성..." class="flex-1 px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-1 ' + theme.commentInputFocus + ' bg-white">' +
                 '<button type="submit" class="' + theme.commentBtn + ' text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg font-bold whitespace-nowrap shadow-xs cursor-pointer">등록</button>' +
               '</form>' +
